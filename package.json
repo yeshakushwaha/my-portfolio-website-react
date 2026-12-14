@@ -19,7 +19,7 @@
     "react-parallax-tilt": "^1.7.299",
     "react-router-dom": "^7.6.2",
     "react-simple-typewriter": "^5.0.1",
-    "react-toastify": "^11.0.5",
+    "react-toastify": "^11.2.0",
     "react-typing-effect": "^2.0.5",
     "tailwindcss": "^4.1.11"
   },

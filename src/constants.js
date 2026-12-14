@@ -34,15 +34,12 @@ import interLogo from "./assets/education_logo/up_logo.png";
 import highLogo from "./assets/education_logo/up_logo.png";
 
 // Project Section Logo's
-import aiwebsite from "./assets/work_logo/ai-website.png";
-import googlegemini from "./assets/work_logo/google-gemini.png";
+import lmswebsite from "./assets/work_logo/lms-website.png";
+import quickdineweb from "./assets/work_logo/quickdine-website.png";
 import adminDashboard from "./assets/work_logo/admin-dashboard.png";
-import bookstore from "./assets/work_logo/book-store.png";
-import digitalmarketing from "./assets/work_logo/digital-marketing-website.png";
-import githubdetLogo from "./assets/work_logo/github_det.png";
-import weatherapp from "./assets/work_logo/weather-app.png";
-import taskstodolist from "./assets/work_logo/tasks-to-do-list.png";
-import removebg from "./assets/work_logo/remove_bg.png";
+import restroweb from "./assets/work_logo/restro-website.png";
+import hotelweb from "./assets/work_logo/hotel-website.png";
+import authorweb from "./assets/work_logo/author-website.png";
 
 export const SkillsInfo = [
   {
@@ -95,7 +92,7 @@ export const experiences = [
   {
     id: 0,
     img: atcLogo,
-    role: "UI React Developer",
+    role: "Software Developer",
     company: "Aarna Tech Consultant Pvt Ltd",
     date: "July 2023 - Present",
     desc: "Developed dynamic and scalable web applications using React JS, handling both frontend and backend development. Collaborated with cross-functional teams to build responsive UI, implement RESTful APIs, and optimize application performance in an agile environment.",
@@ -191,39 +188,40 @@ export const education = [
 export const projects = [
   {
     id: 0,
-    title: "AI Website Builder Platform",
+    title: "Learning Management System (LMS)",
     description:
-      "This AI Website Builder platform helps users create modern, responsive websites effortlessly using AI-powered automation. Built on the PERN stack, it offers seamless customization, real-time previews, and secure data handling, making website creation faster, smarter, and accessible for individuals, startups, and businesses.",
-    image: aiwebsite,
+      "An online learning platform that enables users to explore courses, access educational content and manage their learning journey. Designed to provide an interactive and user-friendly e-learning experience.",
+    image: lmswebsite,
     tags: [
       "React.js",
       "Node.js",
       "Express.js",
       "AI APIs",
       "Open-AI APIs",
-      "JWT",
+      "JavaScript",
       "Tailwind CSS",
       "CSS Modules",
     ],
-    github: "https://github.com/yeshakushwaha/ai-website-builder",
-    webapp: "https://aisitebuilder.dev/",
+    github: "https://github.com/yeshakushwaha/Learning_Management_System",
+    webapp: "https://lms-greatstack.vercel.app/",
   },
   {
     id: 1,
-    title: "Google Gemini Clone",
+    title: "QuickDine Restaurant Platform",
     description:
-      "The Google Gemini Clone is an AI-powered conversational web application that replicates the core features of Google Gemini. It enables users to interact with an intelligent chatbot, generate responses in real time, and explore AI-driven assistance through a clean, responsive interface built for usability and performance.",
-    image: googlegemini,
+      "A restaurant management and dining platform designed to simplify restaurant operations and enhance customer experience. Includes restaurant discovery, menu browsing, table reservations and an intuitive user interface.",
+    image: quickdineweb,
     tags: [
       "React.js",
-      "Google Gemini API",
       "JavaScript (ES6+)",
       "REST APIs",
+      "Node.js",
+      "Express.js",
+      "AI APIs",
       "CSS / Tailwind CSS",
-      "Environment Variables",
     ],
-    github: "https://github.com/yeshakushwaha/clone-google-project-gemini",
-    webapp: "https://clone-gemini.vercel.app/",
+    github: "https://github.com/yeshakushwaha/QuickDine-main",
+    webapp: "https://quickdineout.com/",
   },
   {
     id: 2,
@@ -245,32 +243,32 @@ export const projects = [
   },
   {
     id: 3,
-    title: "Ecommerce Website For A Book Store",
+    title: "Restro Restaurant Website",
     description:
-      "This eCommerce website for a book store provides a seamless online shopping experience for discovering and purchasing books. It features intuitive navigation, secure checkout, product categorization, and responsive design, allowing users to browse collections, view details, and manage orders efficiently across all devices.",
-    image: bookstore,
+      "A modern and responsive restaurant website showcasing food menus, restaurant information and dining experiences. Features an attractive UI with easy navigation and a user-friendly browsing experience.",
+    image: restroweb,
     tags: [
-      "HTML5",
-      "CSS3",
+      "React.js",
       "JavaScript",
-      "E-commerce Website",
-      "Shopping Cart",
       "Responsive Design",
+      "Node.js",
+      "Express.js",
       "Frontend Development",
-      "LocalStorage",
     ],
-    github: "https://github.com/yeshakushwaha/ecommerce-book-store-website",
-    webapp: "https://ecommerce-book-store-website.vercel.app/",
+    github: "https://github.com/yeshakushwaha/Restro-Restaurant-Website",
+    webapp: "https://restroe.com/",
   },
   {
     id: 4,
-    title: "Digital Marketing Website",
+    title: "Hotel Reservation Platform",
     description:
-      "This Digital Marketing website showcases services focused on boosting online presence and business growth. It highlights SEO, social media marketing, content strategy, and analytics through a modern, responsive design, helping brands attract, engage, and convert their target audience effectively across digital platforms.",
-    image: digitalmarketing,
-    tags: ["HTML5",
-      "CSS3",
+      "A full-stack hotel booking application that allows users to explore hotels, check room availability and make reservations online. Includes booking management, user authentication and secure online payment integration.",
+    image: hotelweb,
+    tags: [
       "JavaScript",
+      "ReactJs",
+      "NodeJs",
+      "MongoDB",
       "Responsive Design",
       "Frontend Development"],
     github: "https://github.com/yeshakushwaha/vpromote_website",
@@ -278,45 +276,13 @@ export const projects = [
   },
   {
     id: 5,
-    title: "GitHub Profile Detective",
+    title: "Author Portfolio Website",
     description:
-      "A powerful and user-friendly React.js application designed to uncover and showcase detailed GitHub profile information. Simply enter a GitHub username, and the app fetches comprehensive data, including profile stats, repositories, followers, and contributions. The intuitive interface ensures a seamless experience, making it a must-visit tool for developers and recruiters.",
-    image: githubdetLogo,
+      "A professional personal portfolio website showcasing an individual's profile, expertise, achievements and professional journey. Features a clean, responsive design with intuitive navigation to highlight personal branding and professional accomplishments.",
+    image: authorweb,
     tags: ["HTML", "CSS", "JavaScript", "React JS", "API"],
     github:
-      "https://github.com/yeshakushwaha/GitHub-Profile-Search-App-Using-React-JS",
-    webapp: "https://github-profile-search-app-using-react.netlify.app/",
-  },
-    {
-    id: 6,
-    title: "Real Time Weather Check App",
-    description:
-      "This project is a weather checking web application built using React.js. It allows users to search for any city and get real-time weather information instantly. The app connects to a public weather API (like OpenWeatherMap) to fetch live data such as Temperature, Weather condition (sunny, cloudy, rainy, etc.), Wind speed, Humidity, Local time and date.",
-    image: weatherapp,
-    tags: ["HTML", "CSS", "JavaScript", "React JS", "API"],
-    github:
-      "https://github.com/yeshakushwaha/Real-Time-Weather-App",
-    webapp: "https://real-time-weather-app-pi.vercel.app/",
-  },
-      {
-    id: 7,
-    title: "Task To Do List",
-    description:
-      "The Task To-Do List website helps users organize, track, and manage daily tasks efficiently. It offers a simple, user-friendly interface for creating, updating, and prioritizing tasks, improving productivity and time management while ensuring a smooth, responsive experience across devices.",
-    image: taskstodolist,
-    tags: ["HTML", "CSS", "JavaScript", "React JS", "API"],
-    github:"https://github.com/yeshakushwaha/tasks-to-do-list",
-    webapp: "https://task-todo-listproject.netlify.app/",
-  },
-    {
-    id: 8,
-    title: "Image Background Remover",
-    description:
-      "An efficient background removal app built with React.js and API integration. Users can upload any image, remove the background, and download the transparent version for further use.",
-    image: removebg,
-    tags: ["React JS", "API", "Image Processing", "HTML", "CSS", "Javascript"],
-    github:
-      "https://github.com/yeshakushwaha/Image-Background-Remover",
-    webapp: "https://remove-bg-image.netlify.app/",
+      "https://github.com/yeshakushwaha/author-website",
+    webapp: "https://meenakshimehta.com/",
   },
 ];

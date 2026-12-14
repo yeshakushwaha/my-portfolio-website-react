@@ -1,5 +1,7 @@
-import React, { useState } from "react";
+
+import React, { useState, useEffect } from "react";
 import { projects } from "../../constants";
+import "./Work.css";
 
 const Work = () => {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -12,6 +14,31 @@ const Work = () => {
     setSelectedProject(null);
   };
 
+  // Lock background scrolling
+  useEffect(() => {
+    if (selectedProject) {
+      const previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+
+      return () => {
+        document.body.style.overflow = previousOverflow;
+      };
+    }
+  }, [selectedProject]);
+
+  // Close modal with Escape key
+  useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === "Escape") {
+        handleCloseModal();
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, []);
+
   return (
     <section
       id="work"
@@ -20,7 +47,9 @@ const Work = () => {
       {/* Section Title */}
       <div className="text-center mb-16">
         <h2 className="text-4xl font-bold text-white">PROJECTS</h2>
-        <div className="w-32 h-1 bg-purple-500 mx-auto mt-4"></div>
+
+        <div className="w-32 h-1 bg-[#f6339a] mx-auto mt-4"></div>
+
         <p className="text-gray-400 mt-4 text-lg font-semibold">
           A showcase of the projects I have worked on, highlighting my skills
           and experience in various technologies
@@ -42,13 +71,16 @@ const Work = () => {
                 className="w-full h-48 object-cover rounded-xl"
               />
             </div>
+
             <div className="p-6">
               <h3 className="text-2xl font-bold text-white mb-2">
                 {project.title}
               </h3>
+
               <p className="text-gray-500 mb-4 pt-4 line-clamp-3">
                 {project.description}
               </p>
+
               <div className="mb-4">
                 {project.tags.map((tag, index) => (
                   <span
@@ -64,62 +96,73 @@ const Work = () => {
         ))}
       </div>
 
-      {/* Modal Container */}
+      {/* Project Modal */}
       {selectedProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-90 px-4">
-          <div className="bg-gray-900 rounded-xl shadow-2xl lg:w-full w-[90%] max-w-3xl overflow-hidden relative">
-            <div className="flex justify-end p-4">
-              <button
-                onClick={handleCloseModal}
-                className="text-white text-3xl font-bold hover:text-purple-500"
-              >
-                &times;
-              </button>
-            </div>
+        <div
+          className="project-modal-overlay"
+          onClick={handleCloseModal}
+        >
+          <div
+            className="project-modal-box"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Close Button */}
+            <button
+              onClick={handleCloseModal}
+              className="project-modal-close"
+              aria-label="Close modal"
+            >
+              &times;
+            </button>
 
-            <div className="flex flex-col">
-              <div className="w-full flex justify-center bg-gray-900 px-4">
+            {/* Scrollable Content */}
+            <div className="project-modal-scroll">
+
+              {/* Project Image */}
+              <div className="project-modal-image">
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.title}
-                  className="lg:w-full w-[95%] object-contain rounded-xl shadow-2xl"
                 />
               </div>
-              <div className="lg:p-8 p-6">
-                <h3 className="lg:text-3xl font-bold text-white mb-4 text-md">
-                  {selectedProject.title}
-                </h3>
-                <p className="text-gray-400 mb-6 lg:text-base text-xs">
+
+              {/* Project Information */}
+              <div className="project-modal-details">
+
+                <h3>{selectedProject.title}</h3>
+
+                <p className="project-modal-description">
                   {selectedProject.description}
                 </p>
-                <div className="flex flex-wrap gap-2 mb-6">
+
+                {/* Technology Tags */}
+                <div className="project-modal-tags">
                   {selectedProject.tags.map((tag, index) => (
-                    <span
-                      key={index}
-                      className="bg-[#251f38] text-xs font-semibold text-purple-500 rounded-full px-2 py-1"
-                    >
-                      {tag}
-                    </span>
+                    <span key={index}>{tag}</span>
                   ))}
                 </div>
-                <div className="flex gap-4">
+
+                {/* Project Buttons */}
+                <div className="project-modal-buttons">
                   <a
                     href={selectedProject.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-1/2 bg-gray-800 hover:bg-purple-800 text-gray-400 lg:px-6 lg:py-2 px-2 py-1 rounded-xl lg:text-xl text-sm font-semibold text-center"
+                    className="project-code-btn"
                   >
                     View Code
                   </a>
+
                   <a
                     href={selectedProject.webapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-1/2 bg-purple-600 hover:bg-purple-800 text-white lg:px-6 lg:py-2 px-2 py-1 rounded-xl lg:text-xl text-sm font-semibold text-center"
+                    className="project-live-btn"
                   >
                     View Live
                   </a>
                 </div>
+
               </div>
             </div>
           </div>

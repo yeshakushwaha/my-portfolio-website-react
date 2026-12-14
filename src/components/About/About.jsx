@@ -20,9 +20,9 @@ const About = () => {
   return (
     <section
       id="about"
-      className="py-4 px-[7vw] md:px-[7vw] lg:px-[13vw] font-sans mt-16 md:mt-24 lg:mt-32"
+      className="py-4 px-[7vw] md:px-[7vw] lg:px-[13vw] font-sans mt-16 md:mt-20 lg:mt-26"
     >
-      <div className="flex flex-col-reverse md:flex-row justify-between items-center">
+      <div className="flex flex-col-reverse md:flex-row justify-between items-center gap-20">
         {/* Left Side */}
         <div className="md:w-1/2 text-center md:text-left mt-8 md:mt-0">
           {/* Greeting */}
@@ -40,8 +40,8 @@ const About = () => {
             <Cursor cursorColor="#8245ec" />
           </h3>
           {/* About me paragraph */}
-          <p className="text-base sm:text-lg md:text-lg text-gray-400 mb-10 mt-8 leading-relaxed">
-            I am a UI developer with over 8 years of experience in building
+          <p className="text-base sm:text-md md:text-md text-gray-400 mb-10 mt-8 leading-relaxed text-justify">
+            I am a Software Developer with over 8 years of experience in building
             modern, responsive, and easy-to-use web applications using React. I
             focus on creating clean and fast user interfaces that work well on
             all devices. I have strong knowledge of front-end technologies and
@@ -56,7 +56,7 @@ const About = () => {
             rel="noopener noreferrer"
             className="inline-block text-white py-3 px-8 rounded-full mt-5 text-lg font-bold transition duration-300 transform hover:scale-105"
             style={{
-              background: "linear-gradient(90deg, #8245ec, #a855f7)",
+              background: "linear-gradient(90deg, #f6339a, #a855f7)",
               boxShadow: "0 0 2px #8245ec, 0 0 2px #8245ec, 0 0 40px #8245ec",
             }}
           >
